@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { loadAnalytics, saveConsent, storedConsent, track } from "@/lib/analytics";
+import { saveConsent, startOnFirstInteraction, storedConsent, track } from "@/lib/analytics";
 
 function placement(el: Element): string {
   if (el.closest("nav, header")) return "nav";
@@ -27,9 +27,7 @@ export function Analytics() {
   const consent = useSyncExternalStore(noop, storedConsent, () => "ssr");
   const [answered, setAnswered] = useState(false);
 
-  useEffect(() => {
-    if (consent === "granted") loadAnalytics();
-  }, [consent]);
+  useEffect(() => startOnFirstInteraction(), []);
 
   useEffect(() => {
     document.addEventListener("click", onClick, true);
@@ -51,8 +49,8 @@ export function Analytics() {
     >
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 sm:flex-row sm:justify-between">
         <p className="text-center sm:text-left">
-          We use analytics cookies and session recordings (Google Analytics, PostHog) to see which pages help people try
-          CromoForge. Nothing is loaded unless you accept.{" "}
+          We count visits with PostHog without cookies. If you accept, we also use analytics cookies and session
+          recordings (Google Analytics, PostHog) to see which pages help people try CromoForge.{" "}
           <a
             href="https://securyblack.com/en/legal/cookies"
             target="_blank"
