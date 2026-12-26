@@ -7,6 +7,7 @@ import { FAQ } from "@/components/marketing/FAQ";
 import { CTASection } from "@/components/marketing/CTASection";
 import { Footer } from "@/components/marketing/Footer";
 import { activeAgentConfig } from "@/config/agent.config";
+import { faqLd, ldJson } from "@/lib/seo";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -27,10 +28,8 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd)} />
       <Navbar />
       <main className="flex-1">
         <Hero />

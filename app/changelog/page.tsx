@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { activeAgentConfig } from "@/config/agent.config";
+import { pageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/marketing/Navbar";
 import { Footer } from "@/components/marketing/Footer";
 import { Badge } from "@/components/catalyst/badge";
@@ -8,11 +9,11 @@ import { ArrowLeft, Tag, Calendar, ExternalLink, GitCommit, CheckCircle2, Wrench
 
 export const revalidate = 3600; // Cache 1 hour
 
-export const metadata: Metadata = {
-  title: `Changelog — ${activeAgentConfig.name}`,
-  description: `Official release history and release notes for ${activeAgentConfig.name}.`,
-  alternates: { canonical: "/changelog/" },
-};
+export const metadata: Metadata = pageMetadata(
+  `Changelog — ${activeAgentConfig.name}`,
+  `Official release history and release notes for ${activeAgentConfig.name}.`,
+  "/changelog/",
+);
 
 function getSectionBadge(type: string) {
   const normalized = type.toLowerCase();

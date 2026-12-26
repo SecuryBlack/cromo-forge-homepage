@@ -79,7 +79,7 @@ export const ecosystemAgents: EcosystemAgent[] = [
     name: "CupraFlow",
     role: "Networking (in development)",
     tagline: "Networking and high availability (in development).",
-    url: "https://cupraflow.dev",
+    url: "https://github.com/securyblack/cupra-flow",
     githubUrl: "https://github.com/securyblack/cupra-flow",
     color: "#F97316",
     badge: "In development",

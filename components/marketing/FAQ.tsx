@@ -33,6 +33,7 @@ export function FAQ() {
             >
               <button
                 onClick={() => toggle(idx)}
+                aria-expanded={isOpen}
                 className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-zinc-900 dark:text-white text-sm sm:text-base cursor-pointer hover:text-[var(--agent-primary-dark)] dark:hover:text-[var(--agent-primary-light)] transition-colors"
               >
                 <span>{item.question}</span>
@@ -43,11 +44,13 @@ export function FAQ() {
                 />
               </button>
 
-              {isOpen && (
-                <div className="px-5 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-zinc-100 dark:border-zinc-800/60 pt-3">
-                  {item.answer}
-                </div>
-              )}
+              {/* Always in the HTML, so search engines can read the closed answers. */}
+              <div
+                hidden={!isOpen}
+                className="px-5 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-zinc-100 dark:border-zinc-800/60 pt-3"
+              >
+                {item.answer}
+              </div>
             </div>
           );
         })}
